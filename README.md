@@ -159,7 +159,7 @@ saves e configurações não são tocados.
 
 <details><summary><b>Quanto vale o projeto?</b></summary>
 
-Reconstruir o Legacy do zero nos EUA custaria cerca de **US$ 5,59 milhões**: 294 meses de engenharia, ou 13
+Reconstruir o Legacy do zero nos EUA custaria cerca de **US$ 6,15 milhões**: 325 meses de engenharia, ou 14
 engenheiros por quase dois anos. [Veja a conta completa e as fontes](VALOR.md).
 </details>
 
