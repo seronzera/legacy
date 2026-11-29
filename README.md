@@ -78,6 +78,10 @@ teste falha.
 | **Mil luzes, todas com sombra.** Todo objeto que emite luz ilumina a cena de verdade, sem pré-cálculo. | **Geometria densa.** Milhões de triângulos por quadro, com nível de detalhe automático. |
 | <img src="img/eng_editor.jpg" alt="Editor visual"> | <img src="img/eng_mundo.jpg" alt="Oceano e céu físicos"> |
 | **Editor visual.** Monte cenas, scripts e materiais sem sair do motor. | **Oceano, nuvens e céu físicos**, sem bake. |
+| <img src="img/orla_rua.jpg" alt="Avenida da orla com prédios Art Deco"> | <img src="img/orla_mar.jpg" alt="Praia com guarda-sóis e mar turquesa"> |
+| **A orla.** Hotéis Art Deco gerados por código, avenida com faixas e carros, coqueiros e gente no calçadão. | **Mar transparente e areia escaneada**: o fundo aparece no raso, espuma na beira e banhistas na areia. |
+| <img src="img/orla_areia.jpg" alt="Areia com banhistas e posto de salva-vidas"> | <img src="img/bairro.jpg" alt="Rua residencial com casas e coqueiros"> |
+| **Roupa de banho tirada do próprio corpo** do personagem, que anda junto com o esqueleto. | **O bairro.** Casas em três estilos, gramado, fios que cedem entre os postes. |
 
 **População virtualizada.** Cada habitante da cidade é calculado a partir do tempo, sem ficar guardado na memória:
 1 milhão de pessoas cabem em 8 MB e cada uma vive a própria rotina, mesmo longe da câmera. Quem testemunha um crime
@@ -95,6 +99,7 @@ mesmo quadro.
 `Motion matching` `Captura facial` `Rosto escaneado` `Lataria que amassa` `Água com empuxo` `Terreno com cavernas`
 `Cidade procedural` `FBX e OBJ` `Loja de assets`
 `Destruição em pedaços` `Tecido` `Níveis transmitidos`
+`Geometria virtualizada` `Milhares de luzes dinâmicas` `GI leve` `Partículas na GPU` `Volumes de névoa` `Som procedural`
 
 <sub>¹ Cena Bistro (Amazon Lumberyard, CC BY 4.0), 1920×1080, preset Médio, RTX 3070 Ti: 16,7 ms por quadro; erro =
 diferença média de luminância contra path tracing de 512 quadros. ² Bistro à noite, luzes de malha. ³ Campo de
