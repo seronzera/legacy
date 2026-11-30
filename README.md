@@ -1,3 +1,22 @@
+
+<!-- legado-dos-carros -->
+## Legado dos Carros
+
+**Demo em 26 de março de 2027 · Lançamento em 24 de setembro de 2027**
+
+Um litoral inteiro para dirigir, de dia e de noite: a orla depois da chuva, o centro antigo, o porto, os morros e a
+estrada da serra no meio da mata, num mapa de 9 por 9 km. 25 carros em 4 classes, trânsito, gente nas calçadas e a
+garagem para trocar de carro. Feito no Legacy Engine.
+
+| | |
+|---|---|
+| ![A orla à noite](imagens/lg_orla_noite.jpg) | ![A orla de dia](imagens/lg_orla_dia.jpg) |
+| ![A estrada da serra](imagens/lg_serra.jpg) | ![O centro antigo](imagens/lg_rua.jpg) |
+
+Vídeo de dia e de noite: [legacyengine.com.br](https://legacyengine.com.br/#legado-video). Capturado no Legacy Engine
+numa NVIDIA RTX 3070 Ti, qualidade Alto.
+<!-- /legado-dos-carros -->
+
 <p align="center">
   <img src="img/banner.jpg" alt="Legacy" width="100%">
 </p>
