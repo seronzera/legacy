@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Engine: motor de jogos com ray tracing · Times Square grátis</title>
+<meta name="description" content="Legacy Engine é um motor de jogos brasileiro em C++ e Vulkan com ray tracing em todo pixel. Jogue grátis a Times Square feita nele e baixe o Legacy Launcher para Windows.">
+<link rel="canonical" href="https://legacyengine.com.br/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legacy Engine">
+<meta property="og:url" content="https://legacyengine.com.br/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Legacy Engine: motor de jogos com ray tracing">
+<meta property="og:description" content="Times Square como você nunca viu antes. Grátis no Legacy Launcher.">
+<meta property="og:image" content="https://legacyengine.com.br/img/ts_praca.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Legacy Engine: motor de jogos com ray tracing">
+<meta name="twitter:description" content="Times Square como você nunca viu antes. Grátis no Legacy Launcher.">
+<meta name="twitter:image" content="https://legacyengine.com.br/img/ts_praca.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "@id": "https://legacyengine.com.br/#org", "name": "Legacy", "alternateName": "Legacy Engine",
+     "url": "https://legacyengine.com.br/", "logo": "https://legacyengine.com.br/img/icone-180.png",
+     "email": "equipe@legacyengine.com.br", "sameAs": ["https://github.com/seronzera/legacy"]},
+    {"@type": "WebSite", "@id": "https://legacyengine.com.br/#site", "name": "Legacy Engine", "url": "https://legacyengine.com.br/",
+     "inLanguage": "pt-BR", "publisher": {"@id": "https://legacyengine.com.br/#org"}},
+    {"@type": "SoftwareApplication", "name": "Legacy Engine", "applicationCategory": "DeveloperApplication",
+     "applicationSubCategory": "Motor de jogos", "operatingSystem": "Windows 10, Windows 11",
+     "description": "Motor de jogos em C++ e Vulkan com ray tracing em todo pixel, editor visual, física, scripts e mundo aberto.",
+     "image": "https://legacyengine.com.br/img/eng_luzes.jpg", "url": "https://legacyengine.com.br/#legacy-engine",
+     "publisher": {"@id": "https://legacyengine.com.br/#org"}},
+    {"@type": "SoftwareApplication", "name": "Legacy Launcher", "applicationCategory": "GameApplication",
+     "operatingSystem": "Windows 10, Windows 11", "url": "https://legacyengine.com.br/#launcher",
+     "downloadUrl": "https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe",
+     "image": "https://legacyengine.com.br/img/launcher.jpg",
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@id": "https://legacyengine.com.br/#org"}},
+    {"@type": "VideoGame", "name": "Legado dos Carros", "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11",
+     "description": "Jogo de carros no Litoral Paulista, de dia e de noite, com 25 carros. Demo em 26/03/2027, lançamento em 24/09/2027. Feito no Legacy Engine.",
+     "datePublished": "2027-09-24", "image": "https://legacyengine.com.br/img/lg_orla_noite.jpg"},
+    {"@type": "VideoGame", "name": "Times Square", "gamePlatform": "PC", "operatingSystem": "Windows 10, Windows 11",
+     "description": "Times Square à noite na chuva, com telões, lojas por dentro, trânsito e multidão. Feito no Legacy Engine.",
+     "image": "https://legacyengine.com.br/img/ts_praca.jpg", "url": "https://legacyengine.com.br/#times-square",
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@id": "https://legacyengine.com.br/#org"}}
+  ]
+}
+</script>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#" aria-label="Legacy, início"><img class="logo-l" src="img/logo.svg" alt=""><span class="marca-nome">LEGACY</span></a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#legado-dos-carros">Legado dos Carros</a>
+    <a href="#times-square">Times Square</a>
+    <a href="#legacy-engine">Legacy Engine</a>
+    <a href="tecnologia.html">Tecnologia</a>
+    <a href="docs.html">Documentação</a>
+    <a href="#launcher">Launcher</a>
+    <a href="#perguntas">Perguntas frequentes</a>
+    <a href="conta.html">Conta</a>
+    <a href="mailto:equipe@legacyengine.com.br">Ajuda</a>
+  </nav>
+  <div class="topo-acoes">
+    <a class="topo-conta" href="conta.html" data-conta>Entrar</a>
+    <a class="botao baixar" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe" data-baixar>Baixar</a>
+    <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <h1 class="so-leitor">Legado dos Carros, a Times Square grátis, o Legacy Engine e o Legacy Launcher</h1>
+  <!-- ======================================================= DESTAQUE: o jogo novo -->
+  <section class="jogo-destaque" aria-label="Legado dos Carros" style="--img: url(img/lg_orla_noite.jpg)">
+    <span class="painel-etiqueta">Novo jogo · Legacy</span>
+    <h2 class="jogo-titulo">LEGADO<br>DOS CARROS</h2>
+    <p class="jogo-sub">Um litoral inteiro para dirigir, de dia e de noite: a orla depois da chuva, o centro antigo, o porto
+      e a estrada da serra no meio da mata.</p>
+    <dl class="jogo-datas">
+      <div><dt>Demo</dt><dd>26 de março de 2027</dd></div>
+      <div><dt>Lançamento</dt><dd>24 de setembro de 2027</dd></div>
+    </dl>
+    <div class="jogo-acoes">
+      <a class="botao grande primario" href="#legado-dos-carros">Conhecer o jogo</a>
+      <a class="botao grande" href="#legado-video">Ver o vídeo</a>
+    </div>
+  </section>
+
+  <!-- ======================================================= ABERTURA: 3 painéis -->
+  <section class="paineis" aria-label="Destaques">
+    <a class="painel" href="#times-square" style="--img: url(img/ts_praca.jpg)">
+      <span class="painel-etiqueta">Grátis</span>
+      <span class="painel-titulo">TIMES<br>SQUARE</span>
+      <span class="painel-sub">Noite, chuva, telões e milhares de pessoas.</span>
+    </a>
+    <a class="painel" href="#legacy-engine" style="--img: url(img/eng_luzes.jpg)">
+      <span class="painel-etiqueta">Motor</span>
+      <span class="painel-titulo">LEGACY<br>ENGINE</span>
+      <span class="painel-sub">Ray tracing em todo pixel, medido contra a física.</span>
+    </a>
+    <a class="painel janela" href="#launcher">
+      <img class="painel-janela" src="img/launcher.jpg" alt="">
+      <span class="painel-etiqueta">Windows</span>
+      <span class="painel-titulo">LEGACY<br>LAUNCHER</span>
+      <span class="painel-sub">Uma conta. Seus jogos. Sempre atualizados.</span>
+    </a>
+  </section>
+
+  <!-- ======================================================= FAIXA DE DOWNLOAD -->
+  <section class="faixa-baixar">
+    <div>
+      <h2>Comece pelo Legacy Launcher</h2>
+      <p>É por ele que você baixa a Times Square e o Legacy Engine, entra com a sua conta Legacy e recebe as
+        atualizações sozinho.</p>
+    </div>
+    <div class="faixa-cta">
+      <a class="botao grande primario" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe" data-baixar>Baixar o Legacy Launcher</a>
+      <span class="miudo">Grátis · Windows 10 e 11 · 83 MB</span>
+    </div>
+  </section>
+
+  <!-- ======================================================= LEGADO DOS CARROS -->
+  <section class="secao" id="legado-dos-carros">
+    <div class="titulo-secao">
+      <span class="sobretitulo">LEGADO DOS CARROS · DEMO EM 26/03/2027 · LANÇAMENTO EM 24/09/2027</span>
+      <h2>O Litoral Paulista<br>é a sua pista.</h2>
+      <p class="lead">Um mapa de 9 por 9 quilômetros com a orla, o centro antigo, o porto, os morros e a Serra do Mar.
+        Escolha um dos 25 carros na garagem e dirija com o trânsito, a gente nas calçadas e o asfalto molhado
+        refletindo os postes.</p>
+    </div>
+    <div class="galeria">
+      <figure class="foto grande"><img src="img/lg_orla_noite.jpg" alt="Avenida da orla à noite depois da chuva, com o carro, os postes acesos e as palmeiras" loading="lazy"><figcaption>A orla à noite</figcaption></figure>
+      <figure class="foto"><img src="img/lg_orla_dia.jpg" alt="Avenida da orla de dia, molhada, com o carro e o mar à direita" loading="lazy"><figcaption>A orla de dia</figcaption></figure>
+      <figure class="foto"><img src="img/lg_serra.jpg" alt="Estrada da serra cortando a mata tropical" loading="lazy"><figcaption>A estrada da serra</figcaption></figure>
+      <figure class="foto"><img src="img/lg_rua.jpg" alt="Rua do centro com prédios antigos, escadas de incêndio e poças" loading="lazy"><figcaption>O centro antigo</figcaption></figure>
+      <figure class="foto"><img src="img/lg_rua_noite.jpg" alt="Rua do centro à noite com as janelas acesas" loading="lazy"><figcaption>O centro à noite</figcaption></figure>
+    </div>
+    <div class="reveal" id="legado-video">
+      <video controls preload="none" poster="video/legado.jpg" playsinline>
+        <source src="video/legado.mp4" type="video/mp4">
+      </video>
+      <p class="nota">Legado dos Carros de dia e de noite · capturado no Legacy Engine numa NVIDIA RTX 3070 Ti</p>
+    </div>
+    <ul class="destaques">
+      <li><b>25 carros</b>em 4 classes, do popular ao hipercarro, com a física de cada um</li>
+      <li><b>81 km²</b>de litoral: orla, centro, porto, morros e Serra do Mar</li>
+      <li><b>Dia, noite e chuva</b>poças, reflexos e postes que iluminam de verdade</li>
+      <li><b>Cidade viva</b>trânsito com táxis, gente nas calçadas e a garagem para trocar de carro</li>
+    </ul>
+    <p class="nota">Imagens e vídeo capturados no Legacy Engine, numa NVIDIA RTX 3070 Ti, qualidade Alto. O jogo está em
+      desenvolvimento: o que você vê aqui ainda vai melhorar até o lançamento.</p>
+  </section>
+
+  <!-- ======================================================= TIMES SQUARE -->
+  <section class="secao" id="times-square">
+    <div class="titulo-secao">
+      <span class="sobretitulo">TIMES SQUARE · GRÁTIS</span>
+      <h2>Times Square como você<br>nunca viu antes.</h2>
+      <p class="lead">Ande pela praça mais iluminada do mundo numa noite de chuva. Cada telão, cada letreiro de neon e
+        cada poste é uma luz de verdade, e o asfalto molhado reflete tudo.</p>
+    </div>
+    <div class="galeria">
+      <figure class="foto grande"><img src="img/ts_praca.jpg" alt="Times Square à noite, com telões e o chão molhado refletindo as luzes" loading="lazy"><figcaption>A praça na chuva</figcaption></figure>
+      <figure class="foto"><img src="img/ts_loja.jpg" alt="Lanchonete por dentro: bancos estofados, mesas e balcão" loading="lazy"><figcaption>Lojas com interior em 3D</figcaption></figure>
+      <figure class="foto"><img src="img/ts_lanchonete.jpg" alt="Loja de roupas por dentro: araras, pilhas dobradas e manequins" loading="lazy"><figcaption>Lanchonetes, joalherias, lojas de roupa</figcaption></figure>
+      <figure class="foto"><img src="img/ts_rua.jpg" alt="Rua da Times Square vista do alto, molhada de chuva" loading="lazy"><figcaption>Ruas laterais</figcaption></figure>
+      <figure class="foto"><img src="img/ts_joalheria.jpg" alt="Interior de uma joalheria com vitrines de vidro" loading="lazy"><figcaption>Vitrines de vidro de verdade</figcaption></figure>
+    </div>
+    <ul class="destaques">
+      <li><b>139 telões</b>e 68 letreiros de neon acesos</li>
+      <li><b>1.600 luzes</b>cada poste e cada loja ilumina de verdade, com sombra</li>
+      <li><b>Lojas por dentro</b>lanchonete, café, farmácia, joalheria, roupas e conveniência</li>
+      <li><b>Chuva de verdade</b>poças e reflexos traçados por raios de luz</li>
+    </ul>
+    <h3 class="sub-secao">A cidade vive <small>na próxima atualização do launcher</small></h3>
+    <ul class="destaques">
+      <li><b>Metrô</b>trens com horário, estações e portas que abrem</li>
+      <li><b>Ônibus</b>nos pontos, com previsão de chegada</li>
+      <li><b>Polícia</b>a pé, de carro e de helicóptero, que cerca, se protege, mira e prende</li>
+      <li><b>Dia, noite e clima</b>o sol de Nova York na hora certa, chuva que vem e vai</li>
+      <li><b>Batidas de verdade</b>a lataria amassa onde bateu e a direção puxa para o lado</li>
+      <li><b>Cidade que reage</b>pombos que voam com o tiro, pânico, testemunhas e eventos pelas ruas</li>
+      <li><b>Replay</b>volte os últimos segundos e fotografe de qualquer ângulo</li>
+      <li><b>Rostos que falam</b>emoções, boca que acompanha a voz e olhos que olham para você</li>
+    </ul>
+    <p class="nota">Imagens capturadas no Legacy Engine, numa NVIDIA RTX 3070 Ti, qualidade Alto. A Times Square está em
+      desenvolvimento: novas áreas e melhorias chegam pelo launcher.</p>
+  </section>
+
+  <!-- ======================================================= LEGACY ENGINE -->
+  <section class="secao escura" id="legacy-engine">
+    <div class="titulo-secao">
+      <span class="sobretitulo">LEGACY ENGINE</span>
+      <h2>Luz de verdade.<br>Medida.</h2>
+      <p class="lead">Um motor em C++ e Vulkan com ray tracing em todo pixel. Cada sistema de luz é comparado
+        automaticamente com uma simulação física de referência (path tracing); se desviar, o teste falha.</p>
+    </div>
+    <div class="reveal">
+      <video controls preload="none" poster="video/reveal.jpg" playsinline>
+        <source src="video/reveal.mp4" type="video/mp4">
+      </video>
+      <p class="nota">Reveal do Legacy Engine · capturado no Legacy Engine numa NVIDIA RTX 3070 Ti</p>
+    </div>
+    <div class="numeros">
+      <div><b>60 q/s</b><span>ray tracing completo em 1080p numa RTX 3070 Ti¹</span></div>
+      <div><b>6%</b><span>de distância da referência por path tracing, a 60 q/s¹</span></div>
+      <div><b>76.000</b><span>triângulos emissivos iluminando a cena, cada um com sombra²</span></div>
+      <div><b>151 mi</b><span>triângulos num quadro, desenhados em 4,1 ms³</span></div>
+    </div>
+    <div class="recursos">
+      <article class="recurso">
+        <img src="img/eng_luzes.jpg" alt="Cena com centenas de luzes coloridas" loading="lazy">
+        <h3>Mil luzes, todas com sombra</h3>
+        <p>Todo objeto que emite luz ilumina a cena de verdade, sem pré-cálculo e sem limite de quantidade.</p>
+      </article>
+      <article class="recurso">
+        <img src="img/eng_geometria.jpg" alt="Campo com milhões de rochas" loading="lazy">
+        <h3>Geometria densa</h3>
+        <p>Milhões de triângulos por quadro, com nível de detalhe automático, e as sombras e reflexos continuam vendo cada triângulo.</p>
+      </article>
+      <article class="recurso">
+        <img src="img/eng_editor.jpg" alt="Editor visual do Legacy Engine" loading="lazy">
+        <h3>Sem bake</h3>
+        <p>Arraste o sol, acenda uma luz, derrube uma parede: sombras, reflexos e luz global se atualizam no mesmo quadro.</p>
+      </article>
+    </div>
+    <div class="galeria">
+      <figure class="foto grande"><img src="img/orla_mar.jpg" alt="Praia com guarda-sóis coloridos, coqueiros e mar turquesa" loading="lazy"><figcaption>A orla: mar transparente, areia escaneada e banhistas</figcaption></figure>
+      <figure class="foto"><img src="img/orla_rua.jpg" alt="Avenida da orla com prédios Art Deco e carros estacionados" loading="lazy"><figcaption>Hotéis Art Deco gerados por código</figcaption></figure>
+      <figure class="foto"><img src="img/orla_areia.jpg" alt="Areia com banhistas, guarda-sóis e posto de salva-vidas" loading="lazy"><figcaption>Gente de roupa de banho na areia</figcaption></figure>
+      <figure class="foto"><img src="img/bairro.jpg" alt="Rua residencial com casas, gramado verde e coqueiros" loading="lazy"><figcaption>O bairro: casas em três estilos</figcaption></figure>
+      <figure class="foto"><img src="img/eng_mundo.jpg" alt="Oceano aberto com céu e nuvens físicos" loading="lazy"><figcaption>Oceano, nuvens e céu físicos</figcaption></figure>
+    </div>
+    <div class="chips" aria-label="O que vem no motor">
+      <span>Editor visual</span><span>Scripts Lua</span><span>Script visual</span><span>Materiais por nós</span>
+      <span>Física Jolt</span><span>Veículos</span><span>Ragdoll</span><span>Áudio 3D</span><span>IA e navegação</span>
+      <span>Multijogador</span><span>Mundo aberto</span><span>Multidões</span><span>Oceano e céu físicos</span><span>Exportação de jogos</span>
+      <span>Motion matching</span><span>Rosto com 34 expressões</span><span>Água com empuxo e nado</span><span>Terreno com cavernas</span>
+      <span>Cidade procedural sem fim</span><span>Importação FBX e OBJ</span><span>Replay e modo foto</span>
+      <span>IK de corpo inteiro</span><span>Lataria que amassa</span><span>Rugas de expressão</span>
+      <span>Destruição em pedaços</span><span>Tecido preso ao corpo</span><span>Níveis transmitidos</span>
+      <span>Transparência sem ordem</span><span>Assistente de IA no editor</span><span>Loja de assets</span>
+      <span>Geometria virtualizada</span><span>Milhares de luzes dinâmicas</span><span>GI leve</span><span>Partículas na GPU</span>
+      <span>Volumes de névoa</span><span>Som procedural</span>
+    </div>
+    <p><a class="botao grande" href="tecnologia.html">Ver toda a tecnologia</a> <a class="botao grande" href="docs.html">Documentação</a></p>
+    <p class="nota">Do motion matching à loja de assets: chegam na próxima atualização do Legacy Engine pelo launcher.</p>
+    <p class="nota">¹ Cena Bistro (Amazon Lumberyard, CC BY 4.0), 1920×1080, preset Médio, RTX 3070 Ti: 16,7 ms por quadro;
+      erro = diferença média de luminância contra path tracing de 512 quadros. ² Bistro à noite, luzes de malha.
+      ³ Campo de rochas: G-buffer em 4,1 ms contra 24,7 ms da malha completa, RTX 3070 Ti.
+      Requer placa de vídeo com ray tracing (NVIDIA RTX 20xx ou mais nova, AMD RX 6000 ou mais nova, Intel Arc) e conta Legacy.</p>
+  </section>
+
+  <!-- ======================================================= LAUNCHER -->
+  <section class="secao" id="launcher">
+    <div class="launcher-grade">
+      <div>
+        <span class="sobretitulo">LEGACY LAUNCHER</span>
+        <h2>Uma conta.<br>Tudo num lugar.</h2>
+        <ul class="lista-recursos">
+          <li><b>Conta Legacy única.</b> O mesmo nome e as mesmas configurações no launcher, nos jogos e no Legacy Engine.</li>
+          <li><b>Atualiza sozinho.</b> Quando sai uma versão nova, o launcher baixa só os arquivos que mudaram.</li>
+          <li><b>Sua biblioteca.</b> Instale, jogue, atualize e desinstale com um clique.</li>
+          <li><b>Sem internet?</b> O que já está instalado continua jogável offline.</li>
+          <li><b>Entre como visitante</b> e jogue a Times Square sem criar conta.</li>
+        </ul>
+        <a class="botao grande primario" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe" data-baixar>Baixar o Legacy Launcher</a>
+      </div>
+      <figure class="launcher-foto"><img src="img/launcher.jpg" alt="Tela do Legacy Launcher com a loja e a Times Square" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ======================================================= PERGUNTAS -->
+  <section class="secao estreita" id="perguntas">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>É grátis?</summary><p>Sim. O Legacy Launcher e a Times Square são gratuitos.</p></details>
+    <details><summary>Qual computador eu preciso?</summary><p>Windows 10 ou 11 de 64 bits e uma placa de vídeo com ray
+      tracing: NVIDIA RTX 20xx ou mais nova, AMD RX 6000 ou mais nova, ou Intel Arc. Para a Times Square na qualidade Média
+      em 1080p, a referência é uma RTX 3070 Ti (cerca de 36 quadros por segundo).</p></details>
+    <details><summary>Preciso criar conta?</summary><p>Para jogar a Times Square, não: entre como visitante. A conta Legacy
+      (só e-mail, senha e um username) guarda sua biblioteca e suas configurações em qualquer computador e é necessária
+      para o Legacy Engine.</p></details>
+    <details><summary>Como funcionam as atualizações?</summary><p>Automáticas. O launcher se atualiza sozinho e, quando um jogo
+      tem versão nova, baixa só os arquivos que mudaram. Seus saves e configurações não são tocados.</p></details>
+    <details><summary>O que vocês fazem com os meus dados?</summary><p>Guardamos só o necessário para a conta funcionar (e-mail,
+      username e as configurações que você salvar). Não vendemos dados. Você pode apagar a conta e tudo dela a qualquer
+      momento no próprio launcher. Detalhes na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+    <details><summary>O Windows avisou que o arquivo é desconhecido. É seguro?</summary><p>O aviso aparece com programas novos que
+      ainda não têm assinatura digital paga. Baixe sempre por este site (o arquivo vem do GitHub oficial do projeto). Na
+      janela do aviso, clique em "Mais informações" e depois em "Executar assim mesmo".</p></details>
+    <details><summary>Como falo com vocês?</summary><p>Escreva para <a href="mailto:equipe@legacyengine.com.br">equipe@legacyengine.com.br</a>.</p></details>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-topo">
+    <a class="marca" href="#"><img class="logo-l" src="img/logo.svg" alt=""><span class="marca-nome">LEGACY</span></a>
+    <a class="botao" href="#topo">Voltar ao topo ↑</a>
+  </div>
+  <div class="colunas">
+    <div><h3>Jogos</h3><a href="#times-square">Times Square</a></div>
+    <div><h3>Ferramentas</h3><a href="#legacy-engine">Legacy Engine</a><a href="tecnologia.html">Tecnologia</a><a href="docs.html">Documentação</a></div>
+    <div><h3>Plataforma</h3><a href="#launcher">Legacy Launcher</a><a href="conta.html">Conta Legacy</a>
+      <a href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe" data-baixar>Download</a></div>
+    <div><h3>Ajuda</h3><a href="#perguntas">Perguntas frequentes</a><a href="mailto:equipe@legacyengine.com.br">Fale conosco</a></div>
+    <div><h3>Comunidade</h3><a href="loja.html">Loja de assets</a></div>
+    <div><h3>Negócios</h3><a href="investidores.html">Investidores e parceiros</a></div>
+    <div><h3>Legal</h3><a href="termos.html">Termos de Uso</a><a href="privacidade.html">Política de Privacidade</a></div>
+  </div>
+  <p class="copyright">© 2026 Legacy Engine. Todos os direitos reservados. Legacy, Legacy Engine e Legacy Launcher são nomes da
+    Legacy Engine. NVIDIA e RTX são marcas da NVIDIA Corporation. Nomes de lojas, marcas e espetáculos na Times Square do jogo são fictícios.</p>
+</footer>
+
+<script src="site.js"></script>
+<script src="avisos.js" defer></script>
+</body>
+</html>

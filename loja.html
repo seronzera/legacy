@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja de assets — Legacy</title>
+<meta name="description" content="Modelos, materiais, sons, scripts e cenas para o Legacy Engine, publicados pela comunidade.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="Legacy, início"><img class="logo-l" src="img/logo.svg" alt=""><span class="marca-nome">LEGACY</span></a>
+  <div class="topo-acoes">
+    <a class="topo-conta" href="conta.html" data-conta>Entrar</a>
+    <a class="botao baixar" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe">Baixar</a>
+  </div>
+</header>
+<main class="loja">
+  <h1>Loja de assets</h1>
+  <p class="loja-intro">Modelos, materiais, sons, scripts e cenas para o Legacy Engine, publicados pela comunidade e
+    revisados antes de aparecer aqui. Para instalar, use o comando de cada asset na pasta do motor.</p>
+  <form class="loja-filtros" id="filtros">
+    <input id="busca" type="search" placeholder="Procurar" aria-label="Procurar">
+    <select id="tipo" aria-label="Tipo">
+      <option value="">Todos os tipos</option><option value="modelo">Modelos</option><option value="material">Materiais</option>
+      <option value="som">Sons</option><option value="script">Scripts</option><option value="cena">Cenas</option>
+      <option value="pacote">Pacotes</option>
+    </select>
+  </form>
+  <p id="estado" class="loja-estado">Carregando…</p>
+  <div id="lista" class="loja-grade"></div>
+  <section class="loja-publicar">
+    <h2>Publicar</h2>
+    <p>Com uma conta Legacy verificada: <code>python3 tools/assets.py empacotar sua_pasta</code>, suba o arquivo num
+      endereço https (um release no GitHub, por exemplo) e rode
+      <code>LEGACY_TOKEN=… python3 tools/assets.py publicar pacote.legacyasset --url https://…</code>. O asset aparece
+      depois da revisão.</p>
+  </section>
+  <p><a href="index.html">← Voltar ao início</a></p>
+</main>
+<script src="loja.js"></script>
+<script src="avisos.js" defer></script>
+</body>
+</html>

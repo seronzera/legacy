@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conta Legacy: entrar, criar conta e configurações</title>
+<meta name="description" content="Entre na sua conta Legacy ou crie uma: a mesma conta do Legacy Launcher, dos jogos e do Legacy Engine.">
+<link rel="canonical" href="https://legacyengine.com.br/conta">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="Legacy, início"><img class="logo-l" src="img/logo.svg" alt=""><span class="marca-nome">LEGACY</span></a>
+  <nav class="menu sub" aria-label="Principal"><a href="tecnologia.html">Tecnologia</a><a href="docs.html">Documentação</a></nav>
+  <div class="topo-acoes">
+    <a class="topo-conta" href="conta.html" data-conta>Entrar</a>
+    <a class="botao baixar" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe">Baixar</a>
+  </div>
+</header>
+<main class="conta">
+  <div class="conta-caixa">
+
+    <div id="passo-conectando" class="passo">
+      <h1>Conectando…</h1>
+      <p class="sub" id="texto-conectando"></p>
+      <div class="carregando"><span></span></div>
+    </div>
+
+    <div id="passo-offline" class="passo" hidden>
+      <h1>Sem conexão</h1>
+      <p class="sub">Não foi possível falar com o servidor Legacy. Verifique a internet e tente de novo.</p>
+      <button class="botao primario largo" id="btn-tentar">Tentar de novo</button>
+    </div>
+
+    <div id="passo-manutencao" class="passo" hidden>
+      <h1>Em manutenção</h1>
+      <p class="sub" id="texto-manutencao">Os serviços Legacy estão em manutenção. Voltamos em breve. Sua conta e seus dados
+        continuam guardados.</p>
+      <button class="botao primario largo" id="btn-tentar-manut">Tentar de novo</button>
+    </div>
+
+    <div id="passo-inicio" class="passo" hidden>
+      <h1>Conta Legacy</h1>
+      <p class="sub">Uma conta para o Legacy Launcher, todos os jogos e o Legacy Engine.</p>
+      <button class="botao primario largo" data-ir="passo-login">Entrar</button>
+      <button class="botao largo" data-ir="passo-cadastro">Criar conta</button>
+    </div>
+
+    <form id="passo-login" class="passo" hidden>
+      <h1>Entrar</h1>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Entrar</button>
+      <button class="link" type="button" data-ir="passo-esqueci">Esqueci minha senha</button>
+      <button class="link" type="button" data-ir="passo-inicio">Voltar</button>
+    </form>
+
+    <form id="passo-esqueci" class="passo" hidden>
+      <h1>Esqueci minha senha</h1>
+      <p class="sub">Digite o e-mail da sua conta. Vamos mandar um código para criar uma senha nova.</p>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Enviar código</button>
+      <button class="link" type="button" data-ir="passo-login">Voltar</button>
+    </form>
+
+    <form id="passo-redefinir" class="passo" hidden>
+      <h1>Senha nova</h1>
+      <p class="sub">Se existir uma conta com <b id="email-redefinir"></b>, o código chegou por e-mail.</p>
+      <input class="codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+      <label>Senha nova <small>(mínimo 8 caracteres)</small><input type="password" name="senha" minlength="8" autocomplete="new-password" required></label>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Salvar e entrar</button>
+      <button class="link" type="button" data-ir="passo-esqueci">Pedir outro código</button>
+    </form>
+
+    <form id="passo-cadastro" class="passo" hidden>
+      <h1>Criar conta Legacy</h1>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Senha <small>(mínimo 8 caracteres)</small><input type="password" name="senha" minlength="8" autocomplete="new-password" required></label>
+      <label class="marcar"><input type="checkbox" name="novidades"> Quero receber novidades da Legacy por e-mail</label>
+      <p class="aviso">Ao criar a conta você aceita os <a href="termos.html">Termos</a> e a <a href="privacidade.html">Política de Privacidade</a>.</p>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Continuar</button>
+      <button class="link" type="button" data-ir="passo-inicio">Voltar</button>
+    </form>
+
+    <form id="passo-codigo" class="passo" hidden>
+      <h1>Confirme seu e-mail</h1>
+      <p class="sub">Enviamos um código de 6 dígitos para <b id="email-enviado"></b>.</p>
+      <input class="codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Confirmar</button>
+      <button class="link" type="button" id="btn-reenviar">Reenviar código</button>
+    </form>
+
+    <form id="passo-username" class="passo" hidden>
+      <h1>Escolha seu username</h1>
+      <p class="sub">É o seu nome em todos os jogos Legacy e no Legacy Engine.</p>
+      <label>Username<input name="username" pattern="[A-Za-z0-9_]{3,16}" maxlength="16" required></label>
+      <p class="dica">3 a 16 letras, números ou _</p>
+      <p class="erro" aria-live="polite"></p>
+      <button class="botao primario largo" type="submit">Pronto</button>
+    </form>
+
+    <div id="passo-conta" class="passo" hidden>
+      <h1>Conta Legacy</h1>
+      <div class="linha"><span>Username</span><b id="c-username"></b></div>
+      <div class="linha"><span>E-mail</span><b id="c-email"></b></div>
+      <div class="linha"><span>Na Legacy desde</span><b id="c-desde"></b></div>
+      <p class="sub">Para jogar, baixe o Legacy Launcher e entre com esta mesma conta.</p>
+      <a class="botao primario largo" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe">Baixar o Legacy Launcher</a>
+      <label class="marcar"><input type="checkbox" id="c-novidades"> Receber novidades da Legacy por e-mail</label>
+      <form id="form-senha" class="form-senha">
+        <h3>Trocar senha</h3>
+        <label>Senha atual<input type="password" name="atual" autocomplete="current-password" required></label>
+        <label>Senha nova <small>(mínimo 8 caracteres)</small><input type="password" name="nova" minlength="8" autocomplete="new-password" required></label>
+        <p class="erro" aria-live="polite"></p>
+        <button class="botao" type="submit">Salvar senha</button>
+      </form>
+      <div class="botoes"><button class="botao" id="c-sair">Sair</button><button class="botao perigo" id="c-apagar">Apagar conta</button></div>
+      <form id="form-apagar" class="form-senha" hidden>
+        <label>Para apagar, digite sua senha<input type="password" name="senha" autocomplete="current-password" required></label>
+        <p class="erro" aria-live="polite"></p>
+        <button class="botao perigo" type="submit">Apagar conta definitivamente</button>
+      </form>
+      <p class="dica"><a href="termos.html">Termos</a> · <a href="privacidade.html">Privacidade</a></p>
+    </div>
+
+    <section id="painel-admin" class="admin" hidden>
+      <h2>Painel de administração</h2>
+      <div class="admin-numeros" id="admin-resumo"></div>
+
+      <div class="panico" id="panico">
+        <h3>Botão de pânico</h3>
+        <div id="panico-ligado" hidden>
+          <p><b>Todos os serviços Legacy estão fora do ar</b> <span id="panico-ate"></span>. Login, cadastro, contas,
+            biblioteca e loja param; nada é apagado. Ninguém consegue entrar: só as sessões de administrador já abertas,
+            como esta, continuam no painel. Não saia da conta enquanto estiver desligado.</p>
+          <button class="botao primario" id="btn-reativar">Reativar tudo agora</button>
+        </div>
+        <form id="form-panico">
+          <p class="dica">Em caso de ataque: tira do ar tudo que passa pelo servidor (launcher, jogos e Legacy Engine deixam de
+            entrar na conta; o site para de aceitar login e cadastro). Nenhum dado é apagado, e tudo volta igual ao reativar.</p>
+          <label>Por quanto tempo
+            <select name="minutos">
+              <option value="15">15 minutos</option><option value="60">1 hora</option><option value="360">6 horas</option>
+              <option value="1440">24 horas</option><option value="" selected>Até eu reativar</option>
+            </select></label>
+          <label>Sua senha (confirmação)<input type="password" name="senha" autocomplete="current-password" required></label>
+          <p class="erro" aria-live="polite"></p>
+          <button class="botao perigo-cheio" type="submit">Desligar todos os serviços</button>
+        </form>
+      </div>
+
+      <h3>Novidades por e-mail</h3>
+      <p class="dica" id="novidades-inscritos"></p>
+      <form id="form-novidade">
+        <input name="assunto" maxlength="120" placeholder="Assunto do e-mail" required>
+        <input name="titulo" maxlength="120" placeholder="Título dentro do e-mail" required>
+        <textarea name="texto" maxlength="5000" rows="5" placeholder="Texto (linha em branco separa parágrafos)" required></textarea>
+        <input name="imagem" placeholder="Imagem de capa (opcional, https://…)">
+        <div class="admin-linha"><input name="botao" maxlength="40" placeholder="Texto do botão (opcional)"><input name="link" placeholder="Link do botão (https://…)"></div>
+        <p class="erro" aria-live="polite"></p>
+        <div class="admin-linha"><button class="botao" type="button" id="btn-novidade-teste">Enviar teste para mim</button>
+          <button class="botao primario" type="submit">Enviar para os inscritos</button></div>
+      </form>
+      <ul class="admin-lista" id="admin-campanhas"></ul>
+
+      <h3>Avisos</h3>
+      <p class="dica">Aparecem no topo de todas as páginas do site.</p>
+      <form id="form-aviso">
+        <textarea name="texto" maxlength="300" rows="2" placeholder="Ex.: Versão nova do Legacy Launcher no ar." required></textarea>
+        <div class="admin-linha">
+          <select name="nivel"><option value="info">Informação</option><option value="alerta">Alerta</option></select>
+          <button class="botao primario" type="submit">Publicar aviso</button>
+        </div>
+        <p class="erro" aria-live="polite"></p>
+      </form>
+      <ul class="admin-lista" id="admin-avisos"></ul>
+
+      <h3>Loja de assets: esperando aprovação</h3>
+      <ul class="admin-lista" id="admin-assets"></ul>
+
+      <h3>Contas</h3>
+      <input id="admin-busca" type="search" placeholder="Buscar por e-mail ou username">
+      <ul class="admin-lista" id="admin-contas"></ul>
+    </section>
+
+  </div>
+</main>
+<div id="aviso" class="toast" hidden></div>
+<script src="conta.js"></script>
+<script src="avisos.js" defer></script>
+</body>
+</html>

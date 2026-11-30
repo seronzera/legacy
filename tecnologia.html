@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnologia do Legacy Engine: ray tracing, motion matching, física e mundo aberto</title>
+<meta name="description" content="O que tem dentro do Legacy Engine: ray tracing em todo pixel com ReSTIR, geometria virtualizada com mesh shaders, motion matching, rostos com captura facial, física Jolt com fratura e lataria que amassa, multijogador e mundo aberto.">
+<link rel="canonical" href="https://legacyengine.com.br/tecnologia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tecnologia do Legacy Engine">
+<meta property="og:description" content="Ray tracing em todo pixel, medido contra a física. Motor brasileiro em C++20 e Vulkan 1.3.">
+<meta property="og:image" content="https://legacyengine.com.br/img/eng_luzes.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tecnologia do Legacy Engine",
+ "inLanguage": "pt-BR", "url": "https://legacyengine.com.br/tecnologia", "image": "https://legacyengine.com.br/img/eng_luzes.jpg",
+ "about": {"@type": "SoftwareApplication", "name": "Legacy Engine", "applicationCategory": "DeveloperApplication"},
+ "publisher": {"@type": "Organization", "name": "Legacy Engine", "url": "https://legacyengine.com.br/"}}
+</script>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="index.html" aria-label="Legacy, início"><img class="logo-l" src="img/logo.svg" alt=""><span class="marca-nome">LEGACY</span></a>
+  <nav class="menu sub" aria-label="Principal"><a href="tecnologia.html" aria-current="page">Tecnologia</a><a href="docs.html">Documentação</a></nav>
+  <div class="topo-acoes">
+    <a class="topo-conta" href="conta.html" data-conta>Entrar</a>
+    <a class="botao baixar" href="https://github.com/seronzera/legacy/releases/latest/download/Legacy-Setup.exe">Baixar</a>
+  </div>
+</header>
+<main class="loja tec">
+  <span class="sobretitulo">LEGACY ENGINE</span>
+  <h1>Tecnologia</h1>
+  <p class="loja-intro">Um motor de jogos brasileiro em C++20 e Vulkan 1.3, escrito do zero: renderizador com ray tracing em
+    todo pixel, editor, física, animação, rostos, rede e mundo aberto, no mesmo executável. Esta página resume o que existe
+    hoje no código; os detalhes estão na <a href="docs.html">documentação</a>.</p>
+
+  <div class="numeros">
+    <div><b>60 q/s</b><span>ray tracing completo em 1080p numa RTX 3070 Ti (Bistro, preset Médio)</span></div>
+    <div><b>6%</b><span>de distância da referência por path tracing, a 60 q/s</span></div>
+    <div><b>151 mi</b><span>triângulos num quadro, G-buffer em 4,1 ms (24,7 ms sem geometria virtualizada)</span></div>
+    <div><b>53 mil</b><span>linhas de código próprio: motor, ferramentas e plataforma</span></div>
+  </div>
+
+  <section class="tec-grupo">
+    <h2>Em movimento</h2>
+    <div class="tec-videos">
+      <figure><video controls muted playsinline preload="none" poster="video/batida.jpg"><source src="video/batida.mp4" type="video/mp4"></video>
+        <figcaption>Fratura de Voronoi e lataria: o muro de tijolos vira 28 pedaços com física própria e o sedã amassa 24 cm.</figcaption></figure>
+      <figure><video controls muted playsinline preload="none" poster="video/ondas.jpg"><source src="video/ondas.mp4" type="video/mp4"></video>
+        <figcaption>Empuxo nas ondas reais: caixotes e boias seguem a superfície do oceano por FFT, lida da GPU a cada quadro.</figcaption></figure>
+    </div>
+    <p class="nota">Renderizados pelo Legacy Engine num servidor sem placa de vídeo (960x540).</p>
+  </section>
+
+  <section class="tec-grupo">
+    <h2>Renderização</h2>
+    <p class="loja-intro">Sem pré-cálculo de luz: mover o sol, acender uma luz ou derrubar uma parede atualiza sombras,
+      reflexos e luz global no mesmo quadro.</p>
+    <div class="tec-grade">
+      <article><h3>Milhares de luzes</h3><p>ReSTIR DI com reuso temporal e espacial e BVH de luzes compacta, reajustada a cada quadro. Cada triângulo emissivo vira uma luz com sombra: 76 mil numa cena; 20 mil luzes andando custam 1,5x o que 100 custam.</p></article>
+      <article><h3>Luz global e reflexos</h3><p>Rebotes difusos traçados, cache de radiância no mundo e reflexos GGX com amostragem VNDF; sem ray tracing, sondas de irradiância assadas.</p></article>
+      <article><h3>Geometria virtualizada</h3><p>Hierarquia de clusters com nível de detalhe por erro em pixel, desenhada com mesh shaders; oclusão HiZ em duas fases e HLOD.</p></article>
+      <article><h3>Remoção de ruído e resolução</h3><p>SVGF e TAAU próprios, NVIDIA NRD, DLSS 4 com Ray Reconstruction e FSR 3; resolução dinâmica para segurar 30 ou 60 q/s.</p></article>
+      <article><h3>Materiais e pele</h3><p>PBR glTF completo com camadas (verniz colorido e veludo/sheen), vidro traçado, pintura automotiva, areia de praia por camadas escaneadas, pele com espalhamento subsuperficial, poros e rugas de expressão.</p></article>
+      <article><h3>Céu, clima e água</h3><p>Atmosfera física, nuvens e névoa volumétricas com volumes de fumaça e vapor, chuva com poças, neve que acumula, oceano por FFT transparente no raso, vento na folhagem e partículas simuladas na GPU que batem no cenário.</p></article>
+    </div>
+  </section>
+
+  <section class="tec-grupo">
+    <h2>Personagens</h2>
+    <div class="tec-grade">
+      <article><h3>Motion matching</h3><p>Busca em 2.313 quadros de animação pela pose e pela trajetória do próximo segundo, com troca por inercialização.</p></article>
+      <article><h3>IK de corpo inteiro</h3><p>Pés que deitam na inclinação do chão, mira com coluna, braços e cabeça, mãos em corrimãos e paredes, olhar com pescoço.</p></article>
+      <article><h3>Rostos que falam</h3><p>34 unidades de expressão, 8 emoções, boca que acompanha as vogais da voz, olhos com sacadas e piscadas.</p></article>
+      <article><h3>Captura facial e escaneamento</h3><p>Um vídeo de celular vira clipe de expressão; uma cabeça ou um corpo escaneado (qualquer malha) vira personagem com esqueleto, pesos e expressões.</p></article>
+      <article><h3>Corpo e captura de movimento</h3><p>Ragdoll ativo com reações, retargeting entre esqueletos e ações de captura de movimento no mesmo personagem; multidões de 3.000 pessoas animadas a 1,3x o custo de 300.</p></article>
+      <article><h3>Cabelo e tecido</h3><p>Cabelo por fios com física (até 40 mil fios), tecido simulado na GPU preso ao corpo, ossos com mola (cabelo, roupa) e tecido mole que balança, com vento e colisão.</p></article>
+    </div>
+  </section>
+
+  <section class="tec-grupo">
+    <h2>Simulação e mundo aberto</h2>
+    <div class="tec-grade">
+      <article><h3>Física Jolt</h3><p>Corpos rígidos com passo fixo e determinístico, veículos com suspensão e câmbio, moto, empuxo nas ondas reais do oceano.</p></article>
+      <article><h3>Destruição</h3><p>Fratura de Voronoi em pedaços convexos com física própria, poeira e lascas; lataria que amassa no lado da batida e puxa a direção; depurador visual que grava e volta a física quadro a quadro.</p></article>
+      <article><h3>Mundo sem fim</h3><p>Células e bairros carregados pela distância e pela velocidade (antecipa onde a câmera vai estar), terreno de quilômetros, terreno 3D com cavernas, cidade procedural e regras de espalhar (vegetação, objetos) direto no editor.</p></article>
+      <article><h3>Cidade viva</h3><p>300 mil habitantes com casa, trabalho e agenda, calculados na hora e lembrando do jogador; trânsito com ultrapassagem, metrô e ônibus por horário.</p></article>
+      <article><h3>IA e polícia</h3><p>Navegação Recast/Detour, comportamentos com campo de visão, polícia por evidência com cobertura, flanco e helicóptero.</p></article>
+      <article><h3>Multijogador</h3><p>Anfitrião autoritativo em ENet, previsão local, relevância por distância, servidor dedicado sem GPU e compensação de atraso nos tiros.</p></article>
+    </div>
+  </section>
+
+  <section class="tec-grupo">
+    <h2>Ferramentas</h2>
+    <div class="tec-grade">
+      <article><h3>Editor visual</h3><p>Gizmos, hierarquia e propriedades; jogar dentro do editor e voltar exatamente ao estado anterior; pincel de terreno.</p></article>
+      <article><h3>Lua e script visual</h3><p>Lua 5.4 com recarga a quente e programação por nós com editor de grafos, convertida em Lua.</p></article>
+      <article><h3>Materiais por nós</h3><p>Ruído, Voronoi, tijolos e operações assados em texturas sem emenda, com relevo.</p></article>
+      <article><h3>Assistente de IA</h3><p>Servidor MCP: um assistente de IA lê e muda a cena aberta no editor, roda Lua e vê a janela.</p></article>
+      <article><h3>Importar e exportar</h3><p>glTF com meshopt, Draco e KTX2, FBX e OBJ com animação; exportação do jogo pronto para distribuir.</p></article>
+      <article><h3>Loja de assets e equipes</h3><p>Pacotes de modelos, materiais, sons e cenas com verificação; cena em pasta para equipes trabalharem sem conflito.</p></article>
+      <article><h3>Lógica de jogo</h3><p>Árvores de estados, habilidades com atributos, efeitos e tags, animação a partir de uma frase em português, e som procedural por nós.</p></article>
+      <article><h3>Perfil da GPU</h3><p>Tempo de cada passe no editor, com gráfico dos últimos 120 quadros.</p></article>
+    </div>
+  </section>
+
+  <section class="tec-grupo">
+    <h2>Medido, não estimado</h2>
+    <p class="loja-intro">Cada sistema de luz é comparado automaticamente com uma referência física (path tracing ou
+      Monte Carlo) e cada recurso de jogo tem teste automático; se algo desviar, o teste falha. Os números desta página
+      foram medidos numa NVIDIA RTX 3070 Ti em 1080p.</p>
+    <table class="tabela-valor tec-tabela">
+      <tr><th>Medida</th><th>Resultado</th></tr>
+      <tr><td>Bistro (1,75 milhão de triângulos, 97 luzes), preset Médio</td><td>16,7 ms por quadro</td></tr>
+      <tr><td>Distância do path tracing (Bistro, 512 quadros)</td><td>6% de luminância</td></tr>
+      <tr><td>Sponza / Vale dos Cristais</td><td>9,6 / 9,8 ms por quadro</td></tr>
+      <tr><td>Geometria virtualizada (campo de rochas)</td><td>4,1 ms contra 24,7 ms</td></tr>
+      <tr><td>Lataria numa batida a ~60 km/h</td><td>amassa 35 cm</td></tr>
+      <tr><td>Tiros com 150 ms de atraso em cada sentido</td><td>6 de 6 acertos com compensação, 0 sem</td></tr>
+    </table>
+    <p><a class="botao primario grande" href="docs.html">Ler a documentação</a></p>
+  </section>
+</main>
+<script src="avisos.js" defer></script>
+</body>
+</html>
